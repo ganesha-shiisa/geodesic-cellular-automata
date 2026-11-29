@@ -38,16 +38,17 @@ namespace UnityChan
         {
             if (target == null)
             {
-                // PlayerController を探して対象に設定
-                playerController = Object.FindFirstObjectByType<PlayerController>();
-                if (playerController != null)
-                {
-                    target = playerController.transform;
-                }
+                throw new MissingReferenceException(
+                    $"{nameof(SphericalThirdPersonCamera)}: target が設定されていません。"
+                );
             }
-            else
+
+            playerController = target.GetComponent<PlayerController>();
+            if (playerController == null)
             {
-                playerController = target.GetComponent<PlayerController>();
+                throw new MissingComponentException(
+                    $"{nameof(SphericalThirdPersonCamera)}: '{target.name}' に PlayerController が見つかりません。"
+                );
             }
         }
 

@@ -88,6 +88,7 @@ namespace GeodesicAutomata
                 panel.State = initialState;
                 _currentStatesBuffer[i] = initialState;
                 panel.SetColor(_colors[initialState]);
+                panel.ApplyColorToRenderer();
             }
             _visibleIndices = new int[panels.Length];
         }
