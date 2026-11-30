@@ -47,9 +47,16 @@ public class CameraManager : MonoBehaviour
 
         for (int i = 0; i < cameras.Length; i++)
         {
-            if (cameras[i] != null)
+            Camera cam = cameras[i];
+            if (cam == null) continue;
+
+            bool isActive = (i == currentIndex);
+            cam.enabled = isActive;
+
+            // カメラに付いている AudioListener も連動させる
+            if (cam.TryGetComponent<AudioListener>(out var listener))
             {
-                cameras[i].enabled = (i == currentIndex);
+                listener.enabled = isActive;
             }
         }
     }
