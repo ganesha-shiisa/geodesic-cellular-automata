@@ -37,7 +37,7 @@ namespace GeodesicAutomata
 
         private Plane[] _frustumPlanes = new Plane[6];
         private Vector3 _cameraPos;
-        private Camera cam;
+        [SerializeField] private CameraManager cameraManager;
 
         int[] _visibleIndices;
         private int _visibleCount;
@@ -65,7 +65,7 @@ namespace GeodesicAutomata
             // カラーパレットの生成
             _colors = new ColorMap(totalStates, colorPreset);
 
-            cam = Camera.main;
+            // cam = Camera.main;
             InitializeAutomata();
         }
 
@@ -122,7 +122,7 @@ namespace GeodesicAutomata
 
         private void LateUpdate()
         {
-            cam ??= Camera.main;
+            Camera cam = cameraManager != null ? cameraManager.ActiveCamera : null;
             if (cam == null) return;
 
             UpdateCameraCullInfo();
@@ -135,6 +135,7 @@ namespace GeodesicAutomata
 
         private void UpdateCameraCullInfo()
         {
+            Camera cam = cameraManager != null ? cameraManager.ActiveCamera : null;
             if (cam == null) return;
 
             GeometryUtility.CalculateFrustumPlanes(cam, _frustumPlanes);
@@ -143,6 +144,7 @@ namespace GeodesicAutomata
 
         private bool IsCameraChanged()
         {
+            Camera cam = cameraManager != null ? cameraManager.ActiveCamera : null;
             Transform t = cam.transform;
             Vector3 pos = t.position;
             Quaternion rot = t.rotation;
