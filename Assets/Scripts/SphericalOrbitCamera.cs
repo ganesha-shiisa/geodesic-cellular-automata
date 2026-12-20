@@ -36,6 +36,13 @@ namespace UnityChan
         [Tooltip("移動・回転のスムーズ補間速度")]
         [SerializeField] private float smoothSpeed = 10f;
 
+        [Header("Auto Move Settings")]
+        [Tooltip("撮影用の自動移動を有効にする")]
+        [SerializeField] private bool isAutoMove = false;
+        [Tooltip("自動移動の速度（units/sec）")]
+        [SerializeField] private float autoMoveSpeed = 10f;
+
+
         // クォータニオンによる姿勢表現（ジンバルロック・特異点・89度制限なし）
         private Quaternion currentRotation = Quaternion.identity;
         private Quaternion targetRotation = Quaternion.identity;
@@ -100,6 +107,11 @@ namespace UnityChan
 
                 delta.x += keyX * keyOrbitSpeed * Time.deltaTime;
                 delta.y += keyY * keyOrbitSpeed * Time.deltaTime;
+            }
+
+            if (isAutoMove)
+            {
+                delta.x += autoMoveSpeed * Time.deltaTime;
             }
 
             if (delta.sqrMagnitude > 0.0001f)
